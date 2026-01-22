@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./_js/jquery-3.7.1.js"></script>
+    <style>
+        #AS {
+            background-color: red;
+        }
+
+        #B {
+            display: inline-block;
+            background-color: blanchedalmond;
+        }
+
+        #A {
+           
+            display: inline-block;
+        }
+
+        #C {
+            background-color: rgb(255, 179, 255);
+            display: inline-block;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <div id="A">
+        小時
+        <br>
+        <div id="H">00</div>
+        <br>
+         <button id="hrs">小時</button>
+    </div>
+    <div id="B">
+        分鐘
+        <br>
+        <div id="M">00</div>
+        <br>
+        <button id="mins">分鐘</button>
+    </div>
+    <div id="C">
+        秒
+        <br>
+        <div id="S">00</div>
+        <br>
+         <button id="sec">秒</button>
+    </div>
+    <br>
+    <div >
+<button id="start">開始</button>
+
+    </div>
+ 
+    <script>
+        let x=0,y=0,z=0;
+        document.getElementById('start').addEventListener('click',function start(){
+        let startTime=new Date(2024,1,1,x,y,z);
+        let endTime=new Date(2024,1,1,x,y,z);
+        console.log(startTime);
+        console.log(endTime);
+        endTime.setHours(endTime.getHours()+20);
+        console.log(endTime);
+        console.log(startTime);
+        })
+        document.getElementById('hrs').addEventListener('click', function hh(){
+            x++;
+            if(x>24){
+                x=x%24;
+            }
+            $('#H').text(x);
+            console.log(x);
+            
+        })
+      
+        function mm(){
+            y++;
+        }function ss(){
+            z++;
+        }
+        
+        
+
+
+
+
+
+
+
+
+        // let x=01;
+        // let y=01;
+        // let z=01;
+        // x=String(x).padStart(2,'0');
+        // y=String(y).padStart(2,'0');
+        // z=String(z).padStart(2,'0');
+        // console.log(x);
+        // console.log(y);
+        // console.log(z);
+        
+
+        // let startTime=new Date(`2024-09-01T${x}:${y}:${z}`);
+        // let endTime=new Date(`2024-09-05T1${x}:${y}:${z}`);
+        // // startTime.setHours(2,0,45)//修改小時，可以同時修改分鐘、秒和毫秒
+        // // startTime.now()//修改小時，可以同時修改分鐘、秒和毫秒
+        // // endTime.setHours(1,0,0)
+        // // endTime.setHours(1,0,0)
+        // let diff=endTime.getTime()-startTime.getTime();
+        // console.log(diff)
+        // let days=Math.floor(diff/(1000*60*60*24))//Days
+        // let hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60))//Days
+        // let minutes=Math.floor((diff%(1000*60*60*24))/(1000*60))//Days
+        // console.log(days);
+        // console.log(hours);
+        // console.log(minutes);
+        
+
+        // console.log(startTime.toTimeString());
+        // console.log(endTime.toTimeString());
+
+
+
+
+        // console.log(diff.toTimeString());
+        
+
+        
+
+
+        
+       
+
+
+
+
+    </script>
+
+
+
+
+</body>
+
+</html>
