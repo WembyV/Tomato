@@ -1,0 +1,45 @@
+       body {
+         font-size: 30px;
+       }
+
+       #AS {
+         background-color: red;
+       }
+
+       #B {
+         display: inline-block;
+         background-color: blanchedalmond;
+       }
+
+       #A {
+
+         display: inline-block;
+       }
+
+       #C {
+         background-color: rgb(255, 179, 255);
+         display: inline-block;
+       }
+
+       .button:hover {
+         background-color: #3e8e41
+       }
+
+       .button:active {
+         background-color: #3e8e41;
+         box-shadow: 0 5px #666;
+         transform: translateY(4px);
+       }
+
+       .button {
+         padding: 15px 25px;
+         font-size: 24px;
+         text-align: center;
+         cursor: pointer;
+         outline: none;
+         color: #fff;
+         background-color: #04AA6D;
+         border: none;
+         border-radius: 15px;
+         box-shadow: 0 9px #999;
+       }
