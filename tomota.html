@@ -7,78 +7,96 @@
     <title>Document</title>
     <script src="./_js/jquery-3.7.1.js"></script>
     <link rel="stylesheet" type="text/css" href="tomota.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo+Play:wght@200..1000&display=swap" rel="stylesheet">
+
+
 
 </head>
 
 <body>
     <div id="A">
         小時
-        <br>
         <div id="H">00</div>
-        <br>
         <button class="button" id="hrs">小時</button>
     </div>
     <div id="B">
         分鐘
-        <br>
         <div id="M">00</div>
-        <br>
         <button class="button" id="mins">分鐘</button>
     </div>
     <div id="C">
         秒
-        <br>
         <div id="S">00</div>
-        <br>
         <button class="button" id="sec">秒</button>
     </div>
-    <br>
-    <br>
     <div>
-
         <button class="button" id="start">開始</button>
-
     </div>
-
     <script>
         let x = 0, y = 0, z = 0;
         let startTime, endTime, diff;
 
-
-
+        let onoff = 1;
+        let interv
 
 
         document.getElementById('start').addEventListener('click', function start() {
             startTime = new Date().getTime();
             endTime = new Date().getTime() + ((x * 3600 + y * 60 + z) * 1000);
             diff = endTime - startTime;
+            onoff %= 2;
+            console.log(`開關值 + ${onoff}`);
+            $('#start').text("暫停");
+        })
 
-        })
         document.getElementById('start').addEventListener('click', function count() {
-            setInterval(function () {
-                diff = diff - 1000;
-                // console.log(startTime);
-                // 1小時 = 3600000 毫秒 (1000 * 60 * 60)
-                let hours = Math.floor(diff / (1000 * 60 * 60));
-                x = hours
-                // 1分鐘 = 60000 毫秒，用 % 取得「不滿一小時的剩餘毫秒」再拿來除
-                let mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                y = mins;
-                // 1秒鐘 = 1000 毫秒，用 % 取得「不滿一分鐘的剩餘毫秒」再拿來除
-                let secs = Math.floor((diff % (1000 * 60)) / 1000);
-                z = secs;
-                console.log(`${hours} 小時 ${mins} 分 ${secs} 秒`);
-                $('#H').text(hours);
-                $('#M').text(mins);
-                $('#S').text(secs);
-            }, 1000);
+            if (onoff == 0) {
+                clearInterval(interv);
+                console.log("關");
+                $('#start').text("開始");
+                onoff++;
+            }
+            else if (onoff == 1) {
+                onoff++;
+                interv = setInterval(function () {
+                    diff = diff - 1000;
+                    if (diff <= 0) {
+                        clearInterval(interv);
+                    }
+                    // console.log(startTime);
+                    // 1小時 = 3600000 毫秒 (1000 * 60 * 60)
+                    let hours = Math.floor(diff / (1000 * 60 * 60));
+                    x = hours;
+                    let hoursString = changeString(hours);
+                    // 1分鐘 = 60000 毫秒，用 % 取得「不滿一小時的剩餘毫秒」再拿來除
+                    let mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    y = mins;
+                    let minsString = changeString(mins);
+                    // 1秒鐘 = 1000 毫秒，用 % 取得「不滿一分鐘的剩餘毫秒」再拿來除
+                    let secs = Math.floor((diff % (1000 * 60)) / 1000);
+                    z = secs;
+                    let secsString = changeString(secs);
+                    console.log(`${hoursString} 小時 ${minsString} 分 ${secsString} 秒`);
+                    $('#H').text(hoursString);
+                    $('#M').text(minsString);
+                    $('#S').text(secsString);
+                }, 1000);
+            }
         })
+        function changeString(x) {
+            let myString = String(x);
+            resultString = myString.padStart(2, '0');
+            return resultString;
+        }
+
         document.getElementById('hrs').addEventListener('click', function hh() {
             x++;
             if (x > 24) {
                 x = x % 24;
             }
-            $('#H').text(x);
+            let xString = changeString(x);
+            $('#H').text(xString);
             console.log(x);
         })
         document.getElementById('mins').addEventListener('click', function mm() {
@@ -86,7 +104,8 @@
             if (y > 60) {
                 y = y % 60;
             }
-            $('#M').text(y);
+            let yString = changeString(y)
+            $('#M').text(yString);
             console.log(y);
         })
         document.getElementById('sec').addEventListener('click', function ss() {
@@ -94,7 +113,8 @@
             if (z > 60) {
                 z = z % 60;
             }
-            $('#S').text(z);
+            let zString = changeString(z);
+            $('#S').text(zString);
             console.log(z);
         })
     </script>
