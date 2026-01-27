@@ -9,37 +9,98 @@
     <link rel="stylesheet" type="text/css" href="tomota.css">
     <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cairo+Play:wght@200..1000&display=swap" rel="stylesheet">
-
-
-
 </head>
 
+
+
+
 <body>
-    <div id="A">
-        小時
-        <div id="H">00</div>
-        <button class="button" id="hrs">小時</button>
+    <nav class="NavHome">
+        <li id="NavTime"></li>
+        <li id="NavTotal"></li>
+    </nav>
+
+    <br>
+
+    <div id="homelay">
+        <div class="leftlay">
+            <div id="A">
+                小時
+                <div id="H">00</div>
+                <button class="button" id="hrs">小時</button>
+            </div>
+            <div id="B">
+                分鐘
+                <div id="M">00</div>
+                <button class="button" id="mins">分鐘</button>
+            </div>
+            <div id="C">
+                秒
+                <div id="S">00</div>
+                <button class="button" id="sec">秒</button>
+            </div>
+            <div>
+                <button class="button" id="start">開始</button>
+            </div>
+        </div>
+        <div class="rightlay">
+            <div class="rightlayU">
+                <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+            </div>
+            <div class="rightlayD">
+
+            </div>
+        </div>
     </div>
-    <div id="B">
-        分鐘
-        <div id="M">00</div>
-        <button class="button" id="mins">分鐘</button>
-    </div>
-    <div id="C">
-        秒
-        <div id="S">00</div>
-        <button class="button" id="sec">秒</button>
-    </div>
-    <div>
-        <button class="button" id="start">開始</button>
-    </div>
+    待開發項目<br>
+    1.專注時間累積:統計指定日期的專注時間跟任務完成與否<br>
+    2.專注次數累計<br>
+    3.成就累積<br>
+    4.行事曆累積<br>
+    5.時間段累計<br>
+    6.Json儲存.時間儲存{任務名稱:xxx,開始時間:xxxxx,結束時間:xxxxxxxx,Count:xxxxx,完成:true/false}<br>
+    7.圓餅圖/直方圖<br>
     <script>
         let x = 0, y = 0, z = 0;
         let startTime, endTime, diff;
-
         let onoff = 1;
         let interv
+        var day;
+        var month;
+        let myFocus = [[31], [31], [31], [31], [31], [31], [31], [31], [31], [31], [31], [31]];
+        let comPlete = [[31], [31], [31], [31], [31], [31], [31], [31], [31], [31], [31], [31]];
+        function updateDay() {
+            let date = new Date();
+            dayV = String(date.getDate()).padStart(2, '0');
+            monthV = String(date.getMonth() + 1).padStart(2, '0');
+            return { day: dayV, month: monthV };
+        }
+        let result = updateDay();
+        console.log(result.day);
+        console.log(result.month);
 
+        function formatTimestamp() {
+            let date = new Date();
+
+            // 取得各個單位
+            let year = date.getFullYear();
+            // 月份是從 0 開始，所以要 +1；padStart(2, '0') 確保不足兩位數會補 0
+            let month = String(date.getMonth() + 1).padStart(2, '0');
+            day = String(date.getDate()).padStart(2, '0');
+            let hours = String(date.getHours()).padStart(2, '0');
+            let mins = String(date.getMinutes()).padStart(2, '0');
+            let secs = String(date.getSeconds()).padStart(2, '0');
+            return `現在時間${year}/${month}/${day} ${hours}:${mins}:${secs}`;
+        }
+
+
+        //左上角顯示時間
+        setInterval(function () {
+            let timeString = formatTimestamp();
+            $('#NavTime').text(timeString); // 3. jQuery 選擇器要加 #，方法是小寫 text()
+        }, 1000);
+        //右上角顯示加總
+        $('#NavTotal').text(myFocus[result.month][result.day]);
 
         document.getElementById('start').addEventListener('click', function start() {
             startTime = new Date().getTime();
@@ -81,6 +142,7 @@
                     $('#H').text(hoursString);
                     $('#M').text(minsString);
                     $('#S').text(secsString);
+                    myFocus += [month][day]
                 }, 1000);
             }
         })
@@ -92,7 +154,7 @@
 
         document.getElementById('hrs').addEventListener('click', function hh() {
             x++;
-            if (x > 24) {
+            if (x >= 24) {
                 x = x % 24;
             }
             let xString = changeString(x);
@@ -101,7 +163,7 @@
         })
         document.getElementById('mins').addEventListener('click', function mm() {
             y++;
-            if (y > 60) {
+            if (y >= 60) {
                 y = y % 60;
             }
             let yString = changeString(y)
@@ -110,13 +172,14 @@
         })
         document.getElementById('sec').addEventListener('click', function ss() {
             z++;
-            if (z > 60) {
+            if (z >= 60) {
                 z = z % 60;
             }
             let zString = changeString(z);
             $('#S').text(zString);
             console.log(z);
         })
+
     </script>
 
 

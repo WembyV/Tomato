@@ -3,21 +3,21 @@
        }
 
        #AS {
-         background-color: rgb(0, 0, 0);
+         background-color: rgb(255, 255, 255);
        }
 
        #B {
          display: inline-block;
-         background-color: rgb(0, 0, 0);
+         background-color: rgb(255, 255, 255);
        }
 
        #A {
-         background-color: rgb(0, 0, 0);
+         background-color: rgb(255, 255, 255);
          display: inline-block;
        }
 
        #C {
-         background-color: rgb(0, 0, 0);
+         background-color: rgb(255, 255, 255);
          display: inline-block;
        }
 
@@ -57,4 +57,95 @@
          font-style: normal;
          font-variation-settings:
            "slnt" 0;
+       }
+
+       #NavHome {
+         z-index: 9999;
+         position: fixed;
+         width: 100%;
+         background-color: #666;
+         border: 2px solid rgb(241, 111, 111);
+       }
+
+       #NavTime {
+         list-style-type: none;
+         margin: 0;
+         padding: 0;
+         overflow: hidden;
+         background-color: #333333;
+         border: 2px solid rgb(222, 238, 5);
+         /* Full width */
+         z-index: 9999;
+         float: left;
+         top: 0;
+         width: 45%;
+         z-index: 1000;
+       }
+
+       #NavTotal {
+         list-style-type: none;
+         margin: 0;
+         padding: 0;
+         overflow: hidden;
+         background-color: #e20c0c;
+         border: 2px solid rgb(17, 0, 255);
+         /* Full width */
+         z-index: 9999;
+         float: right;
+         top: 0;
+         width: 45%;
+         z-index: 1000;
+         text-align: right;
+       }
+
+       ul li {
+         float: left;
+       }
+
+       ul li a {
+         display: block;
+         color: white;
+         text-align: center;
+         padding: 14px 16px;
+         text-decoration: none;
+
+       }
+
+       ul li a:hover {
+         background-color: #111111;
+       }
+
+       #homelay {
+         width: 1700px;
+         height: 700px;
+         border: 2px solid #900;
+         padding: 10px;
+         overflow: hidden
+       }
+
+       .leftlay {
+         float: left;
+         width: 800px;
+         height: 680px;
+         border: 10px solid #060;
+       }
+
+       .rightlay {
+         float: right;
+         width: 800px;
+         height: 680px;
+         border: 10px solid rgb(3, 7, 250);
+       }
+
+       .rightlayU {
+         width: 780px;
+         height: 320px;
+         border: 10px solid rgb(229, 3, 250);
+         overflow: auto;
+       }
+
+       .rightlayD {
+         width: 780px;
+         height: 320px;
+         border: 10px solid rgb(251, 255, 0);
        }
