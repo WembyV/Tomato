@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato Focus - 完美的專注系統</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <link rel="stylesheet" href="tomota2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo+Play:wght@400;700&family=Rubik+Mono+One&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <nav id="NavHome">
+        <div id="NavTime">正在初始化時間...</div>
+        <div id="NavTotal">載入統計資料中...</div>
+    </nav>
+
+    <main id="homelay">
+
+        <section class="leftlay">
+            <div class="timer-display">
+                <div class="timer-unit" id="A">
+                    <span class="label">小時</span>
+                    <div id="H" class="digit">00</div>
+                    <button class="button set-btn" id="hrs">+ HR</button>
+                </div>
+                <div class="colon">:</div>
+                <div class="timer-unit" id="B">
+                    <span class="label">分鐘</span>
+                    <div id="M" class="digit">00</div>
+                    <button class="button set-btn" id="mins">+ MIN</button>
+                </div>
+                <div class="colon">:</div>
+                <div class="timer-unit" id="C">
+                    <span class="label">秒鐘</span>
+                    <div id="S" class="digit">00</div>
+                    <button class="button set-btn" id="sec">+ SEC</button>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="button main-btn" id="start">開始專注</button>
+            </div>
+        </section>
+
+        <section class="rightlay">
+            <div class="rightlayU">
+                <div class="todo-list">
+                    <h3>待開發項目</h3>
+                    <ul>
+                        <li>專注時間累積統計</li>
+                        <li>成就系統與勳章</li>
+                        <li>Json 資料本地儲存</li>
+                        <li>圓餅圖/直方圖分析</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rightlayD" id="contribution-graph">
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- 核心邏輯與變數 ---
+        let x = 0, y = 0, z = 0;
+        let startTime, endTime, diff;
+        let onoff = 1;
+        let interv;
+
+        let totalFocus = Array.from({ length: 12 }, () => Array(31).fill(0));
+        let totalComplete = Array.from({ length: 12 }, () => Array(31).fill(0));
+
+        function updateDay() {
+            let date = new Date();
+            return { day: date.getDate(), month: date.getMonth() };
+        }
+
+        let result = updateDay();
+        renderGraph();
+
+        function formatTimestamp() {
+            let date = new Date();
+            let year = date.getFullYear();
+            let month = String(date.getMonth() + 1).padStart(2, '0');
+            let d = String(date.getDate()).padStart(2, '0');
+            let hours = String(date.getHours()).padStart(2, '0');
+            let mins = String(date.getMinutes()).padStart(2, '0');
+            let secs = String(date.getSeconds()).padStart(2, '0');
+            return `${year}/${month}/${d} ${hours}:${mins}:${secs}`;
+        }
+
+        // --- UI 更新迴圈 ---
+        setInterval(function () {
+            $('#NavTime').text(formatTimestamp());
+            $('#NavTotal').text(`今日專注：${totalFocus[result.month][result.day]} 秒 | 番茄數：${totalComplete[result.month][result.day]}`);
+        }, 1000);
+
+        // --- 貢獻圖渲染 ---
+        function renderGraph() {
+            const $container = $('#contribution-graph');
+            $container.empty();
+
+            let labelCol = $('<div class="label-col"></div>');
+            labelCol.append('<div></div><div>Mon</div><div></div><div>Wed</div><div></div><div>Fri</div><div></div>');
+            $container.append(labelCol);
+
+            for (let w = 0; w < 52; w++) {
+                let weekCol = $('<div class="week-col"></div>');
+                for (let d = 0; d < 7; d++) {
+                    let dayOfYear = (w * 7) + d;
+                    let date = new Date(2026, 0, dayOfYear + 1);
+                    if (date.getFullYear() !== 2026) continue;
+
+                    let m = date.getMonth();
+                    let dNum = date.getDate() - 1;
+                    let val = totalFocus[m][dNum];
+                    let level = getLevel(val);
+
+                    weekCol.append(`<div class="square level-${level}" title="${m + 1}/${dNum + 1}: ${val}s"></div>`);
+                }
+                $container.append(weekCol);
+            }
+        }
+
+        function getLevel(value) {
+            if (value <= 0) return 0;
+            if (value < 30) return 1;
+            if (value < 60) return 2;
+            if (value < 120) return 3;
+            return 4;
+        }
+
+        // --- 事件監聽 ---
+        $('#start').on('click', function () {
+            if (onoff % 2 !== 0) { // 開始
+                startTime = new Date().getTime();
+                endTime = startTime + ((x * 3600 + y * 60 + z) * 1000);
+                diff = endTime - startTime;
+
+                $(this).text("暫停").addClass('active');
+                interv = setInterval(function () {
+
+                    if (diff <= 0) {
+                        clearInterval(interv);
+                        $('#start').text("開始").removeClass('active');
+                    }
+
+                    let h = Math.floor(diff / 3600000);
+                    let m = Math.floor((diff % 3600000) / 60000);
+                    let s = Math.floor((diff % 60000) / 1000);
+
+                    x = h; y = m; z = s;
+                    $('#H').text(String(h).padStart(2, '0'));
+                    $('#M').text(String(m).padStart(2, '0'));
+                    $('#S').text(String(s).padStart(2, '0'));
+                    diff -= 1000;
+                    totalFocus[result.month][result.day]++;
+                    totalComplete[result.month][result.day] = Math.floor(totalFocus[result.month][result.day] / 25);
+
+                    renderGraph();
+                }, 1000);
+            } else { // 暫停
+                clearInterval(interv);
+                $(this).text("開始專注").removeClass('active');
+            }
+            onoff++;
+        });
+
+        $('#hrs').click(() => { x = (x + 1) % 24; $('#H').text(String(x).padStart(2, '0')); });
+        $('#mins').click(() => { y = (y + 1) % 60; $('#M').text(String(y).padStart(2, '0')); });
+        $('#sec').click(() => { z = (z + 1) % 60; $('#S').text(String(z).padStart(2, '0')); });
+
+    </script>
+</body>
+
+</html>
