@@ -1,6 +1,4 @@
-       body {
-         font-size: 30px;
-       }
+       body {}
 
        #AS {
          background-color: rgb(255, 255, 255);
@@ -33,7 +31,7 @@
 
        .button {
          padding: 15px 25px;
-         font-size: 24px;
+         font-size: 12px;
          text-align: center;
          cursor: pointer;
          outline: none;
@@ -50,7 +48,7 @@
          place-content: center;
        } */
        div {
-         font-size: 90px;
+         /* font-size: 90px; */
          font-family: "Cairo Play", sans-serif;
          font-optical-sizing: auto;
          font-weight: weight;
@@ -116,7 +114,7 @@
        }
 
        #homelay {
-         width: 1700px;
+         width: 99%;
          height: 700px;
          border: 2px solid #900;
          padding: 10px;
@@ -148,4 +146,86 @@
          width: 780px;
          height: 320px;
          border: 10px solid rgb(251, 255, 0);
+       }
+
+       /* .rightlayD {
+         display: flex;
+         gap: 4px;
+         padding: 20px;
+         background: #e70909;
+         overflow-x: auto;
+       } */
+
+       .rightlayD {
+         display: flex;
+         gap: 3px;
+         padding: 10px;
+         background: #f0f0f0;
+         /* 建議背景換淺色，不然看不見預設的灰格子 */
+         overflow-x: auto;
+         font-size: 0;
+         /* 防止子元素被字體撐開 */
+       }
+
+       .week-col {
+
+         display: grid;
+         width: 12px;
+         grid-template-rows: repeat(7, 12px);
+         gap: 3px;
+         /* 這裡的 3px 必須跟上方 label-col 一致 */
+         font-size: 0 !important;
+       }
+
+       .square {
+         /* 寬高務必對齊 Grid 設定的 12px */
+         width: 12px;
+         height: 12px;
+
+         border-radius: 2px;
+         background-color: #096afc;
+
+         /* 徹底消除任何可能的文字佔位 */
+         display: block;
+       }
+
+       /* 經典 GitHub 綠色 */
+       .level-1 {
+         background-color: #9be9a8;
+       }
+
+       .level-2 {
+         background-color: #40c463;
+       }
+
+       .level-3 {
+         background-color: #30a14e;
+       }
+
+       .level-4 {
+         background-color: #216e39;
+       }
+
+       .label-col {
+         display: grid;
+         /* 1. 高度必須與 .week-col 的 repeat 參數完全一致 */
+         grid-template-rows: repeat(7, 12px);
+
+         /* 2. 間距必須完全一致 */
+         gap: 3px;
+
+         /* 3. 關鍵：修正字體產生的偏移 */
+         font-size: 10px;
+         /* 設為 10px 才看得到字 */
+         font-family: sans-serif;
+         /* 避免 Cairo Play 的特殊行高干擾 */
+         line-height: 12px;
+         /* 讓字體垂直置中於 12px 的格子裡 */
+
+         color: #777;
+         margin-right: 5px;
+       }
+
+       .level {
+         color: #f5f0f0;
        }
