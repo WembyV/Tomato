@@ -11,18 +11,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo+Play:wght@200..1000&display=swap" rel="stylesheet">
 </head>
 
-
-
-
 <body>
     <nav class="NavHome">
-        <li id="NavTime"></li>
-        <li id="NavTotal"></li>
+        <li id="NavTime">重置時間中</li>
+        <li id="NavTotal">計算數據中</li>
     </nav>
-
     <br>
-
     <div id="homelay">
+        <input type="text" id="missionName" placeholder="任務名稱">
+        <input type="number" id="missionTarget" placeholder="預計番茄數" style="width: 80px;">
+        <button id="jobButton">新增任務</button>
+        <!-- <input type="text">
+        <button id="jobButton">Mission name</button> -->
         <div class="leftlay">
             <div id="A">
                 小時
@@ -42,12 +42,19 @@
             <div>
                 <button class="button" id="start">開始</button>
             </div>
+            <div>
+                <button class="button" id="reset">重置</button>
+            </div>
         </div>
         <div class="rightlay">
             <div class="rightlayU">
+                未完成
+                <div class="rul"></div>
+                已完成
+                <div class="rur"></div>
                 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
             </div>
-            <div class="rightlayD">
+            <div class="rightlayD" id="contribution-graph">
 
             </div>
         </div>
@@ -67,18 +74,116 @@
         let interv
         var day;
         var month;
-        let myFocus = [[31], [31], [31], [31], [31], [31], [31], [31], [31], [31], [31], [31]];
-        let comPlete = [[31], [31], [31], [31], [31], [31], [31], [31], [31], [31], [31], [31]];
-        function updateDay() {
+        var totalFocus = [];
+        var totalComplete = []
+        let newTask;
+
+
+        // 建立一個全域變數，用來紀錄目前「正在執行」的是哪一個任務
+        let activeTask = null;
+        // --------------------------- AI程式碼
+        function createMission(jobName, targetCount) {
+            let completedPomos = 0;
+            let totalSeconds = 0;
+            let isFinished = false; // 增加一個狀態鎖，避免重複觸發搬移動作
+
+            let $item = $('<div>', {
+                class: 'task-item',
+                style: 'color: white; border-bottom: 1px solid #555; padding: 10px; margin: 5px 0; display: flex; align-items: center; transition: all 0.5s;'
+            });
+
+            let $checkbox = $('<input>', {
+                type: 'radio',
+                name: 'active-mission',
+                style: 'margin-right: 10px;',
+                change: function () {
+                    if ($(this).is(':checked')) {
+                        activeTask = { $item, updateTime: updateTaskTime };
+                    }
+                }
+            });
+
+            let $progressLabel = $('<span>', {
+                text: ` (0 / ${targetCount}) `,
+                style: 'margin: 0 10px; color: #ffeb3b;'
+            });
+
+            let $timeLabel = $('<span>', {
+                text: ` 累計: 0秒`,
+                style: 'margin: 0 10px; font-size: 12px; color: #aaa;'
+            });
+
+            // 更新時間與判斷搬移的函式
+            function updateTaskTime() {
+                if (isFinished) return; // 如果已經完成了就不再跑邏輯
+
+                totalSeconds++;
+                $timeLabel.text(` 累計: ${totalSeconds}秒`);
+
+                // 為了測試方便，這裡假設 10 秒算一個番茄鐘（正式用請改回 1500）
+                completedPomos = Math.floor(totalSeconds / 1);
+                $progressLabel.text(` (${completedPomos} / ${targetCount}) `);
+
+                // --- 核心邏輯：達成目標時搬移 ---
+                if (completedPomos >= targetCount) {
+                    isFinished = true; // 標記為已完成
+
+                    // 1. 改變 CSS 顏色與樣式
+                    $item.css({
+                        'background-color': 'rgba(76, 175, 80, 0.3)', // 淡淡的綠色背景
+                        'color': '#888',                             // 文字變灰
+                        'text-decoration': 'line-through'            // 加上刪除線
+                    });
+
+                    // 2. 搬移到已完成區域 (rur)
+                    $item.appendTo('.rur');
+
+                    // 3. 取消勾選狀態，避免計時器繼續幫它加秒
+                    $checkbox.prop('checked', false);
+                    activeTask = null;
+
+                    console.log(`任務【${jobName}】已完成並移至已完成區！`);
+                }
+            }
+
+            $item.append($checkbox).append(jobName).append($progressLabel).append($timeLabel);
+            $('.rul').append($item);
+        }
+
+        // 綁定按鈕
+        $('#jobButton').on('click', function () {
+            let name = $('#missionName').val();
+            let target = $('#missionTarget').val() || 1;
+            if (name) {
+                createMission(name, target);
+                $('#missionName').val("");
+            }
+        });
+        //-------------------------------------------
+        for (let i = 0; i < 12; i++) {//宣告儲存專注總時長的陣列
+            totalFocus[i] = [];
+            for (let j = 0; j < 31; j++) {
+                totalFocus[i][j] = 0;
+            }
+        }
+        for (let i = 0; i < 12; i++) {//宣告儲存總番茄的陣列
+            totalComplete[i] = [];
+            for (let j = 0; j < 31; j++) {
+                totalComplete[i][j] = 0;
+            }
+        }
+
+        function updateDay() {//取得當天的月份日期資訊
             let date = new Date();
-            dayV = String(date.getDate()).padStart(2, '0');
-            monthV = String(date.getMonth() + 1).padStart(2, '0');
+            dayV = date.getDate();//注意不能改變成string 會讓後續陣列沒辦法使用索引
+            monthV = date.getMonth();
             return { day: dayV, month: monthV };
         }
+
         let result = updateDay();
         console.log(result.day);
         console.log(result.month);
-
+        renderGraph();
         function formatTimestamp() {
             let date = new Date();
 
@@ -98,33 +203,88 @@
         setInterval(function () {
             let timeString = formatTimestamp();
             $('#NavTime').text(timeString); // 3. jQuery 選擇器要加 #，方法是小寫 text()
+            $('#NavTotal').text(`總共專注了${totalFocus[result.month][result.day]}完成了${totalComplete[result.month][result.day]}個番茄`);//右上角顯示加總專注時間
+            console.log(totalComplete);
+
         }, 1000);
-        //右上角顯示加總
-        $('#NavTotal').text(myFocus[result.month][result.day]);
+
+
+        //貢獻度圖表
+        // 假設 totalFocus 已經初始化完成 (12個月 x 31天)
+        function renderGraph() {
+            const $container = $('#contribution-graph');
+            $container.empty(); // 清空舊內容
+            let labelCol = $('<div class="label-col"></div>');
+            labelCol.append('<div></div><div>Mon</div><div></div><div>Wed</div><div></div><div>Fri</div><div></div>');
+            $container.append(labelCol);
+
+            for (let w = 0; w < 52; w++) {
+                let weekCol = $('<div class="week-col"></div>');
+
+                // 內層迴圈 d 代表星期幾 (0-6)
+                for (let d = 0; d < 7; d++) {
+                    // 1. 計算這格是一年中的第幾天
+                    let dayOfYear = (w * 7) + d;
+
+                    // 2. 讓 JS 自動算出這天是幾月幾號 (以 2026 年為例)
+                    let date = new Date(2026, 0, dayOfYear + 1);
+
+                    // 如果日期已經跑到 2027 年了，就停止
+                    if (date.getFullYear() !== 2026) continue;
+
+                    let m = date.getMonth();    // 這是 0-11
+                    let day = date.getDate() - 1;   // 這是 1-31
+
+                    // 3. 對應你之前宣告的 totalFocus[12][31]
+                    // 注意：你的 updateDay 是 getMonth() + 1，所以這裡要對齊
+                    let val = totalFocus[m][day];
+                    let level = getLevel(val);
+
+                    let daySquare = `<div class="square level-${level}" title="${m + 1}月${day}日: ${val} 秒"></div>`;
+                    weekCol.append(daySquare);
+                }
+                $container.append(weekCol);
+            }
+        }
+
+
+        // 根據專注分數決定顏色深度 (0-4 級)
+        function getLevel(value) {
+            if (value <= 0) return 0;
+            if (value < 30) return 1;
+            if (value < 60) return 2;
+            if (value < 120) return 3;
+            return 4;
+        }
+
 
         document.getElementById('start').addEventListener('click', function start() {
             startTime = new Date().getTime();
             endTime = new Date().getTime() + ((x * 3600 + y * 60 + z) * 1000);
             diff = endTime - startTime;
-            onoff %= 2;
+            // onoff = 1;
             console.log(`開關值 + ${onoff}`);
-            $('#start').text("暫停");
         })
 
         document.getElementById('start').addEventListener('click', function count() {
-            if (onoff == 0) {
+            if (x === 0 && y === 0 && z === 0) {
+                // alert("請先設定時間！");
+                return;
+            }
+            else if (onoff == 0) {
                 clearInterval(interv);
                 console.log("關");
                 $('#start').text("開始");
-                onoff++;
+                onoff = 1;
+                console.log(totalFocus);
+                renderGraph()
             }
             else if (onoff == 1) {
-                onoff++;
+                $('#start').text("暫停");
+                onoff = 0;
                 interv = setInterval(function () {
+                    console.log(diff);
                     diff = diff - 1000;
-                    if (diff <= 0) {
-                        clearInterval(interv);
-                    }
                     // console.log(startTime);
                     // 1小時 = 3600000 毫秒 (1000 * 60 * 60)
                     let hours = Math.floor(diff / (1000 * 60 * 60));
@@ -142,9 +302,26 @@
                     $('#H').text(hoursString);
                     $('#M').text(minsString);
                     $('#S').text(secsString);
-                    myFocus += [month][day]
+                    totalFocus[result.month][result.day] = totalFocus[result.month][result.day] + 1;
+                    console.log(totalFocus[result.month][result.day]);
+                    totalComplete[result.month][result.day] = Math.floor(totalFocus[result.month][result.day] / 25);//計算完成幾個番茄鐘
+                    if (activeTask) {
+                        activeTask.updateTime();
+                    }
+
+                    if (x == 0 && y == 0 && z == 0) {
+                        onoff = 1;
+                        console.log("這裡關");
+                        $('#start').text("開始");
+                        console.log(totalFocus);
+                        clearInterval(interv);
+                        return renderGraph();
+                    }
+
                 }, 1000);
+
             }
+
         })
         function changeString(x) {
             let myString = String(x);
@@ -153,32 +330,66 @@
         }
 
         document.getElementById('hrs').addEventListener('click', function hh() {
-            x++;
-            if (x >= 24) {
-                x = x % 24;
+            if (onoff == true) {
+                x++;
+                if (x >= 24) {
+                    x = x % 24;
+                }
+                let xString = changeString(x);
+                $('#H').text(xString);
+                console.log(x);
             }
-            let xString = changeString(x);
-            $('#H').text(xString);
-            console.log(x);
+            else if (onoff == false) {
+
+            }
         })
         document.getElementById('mins').addEventListener('click', function mm() {
-            y++;
-            if (y >= 60) {
-                y = y % 60;
+            if (onoff == true) {
+                y++;
+                if (y >= 60) {
+                    y = y % 60;
+                }
+                let yString = changeString(y)
+                $('#M').text(yString);
+                console.log(y);
             }
-            let yString = changeString(y)
-            $('#M').text(yString);
-            console.log(y);
+            else if (onoff == false) {
+
+            }
         })
         document.getElementById('sec').addEventListener('click', function ss() {
-            z++;
-            if (z >= 60) {
-                z = z % 60;
+            if (onoff == true) {
+                z++;
+                if (z >= 60) {
+                    z = z % 60;
+                }
+                let zString = changeString(z);
+                $('#S').text(zString);
+                console.log(z);
             }
-            let zString = changeString(z);
-            $('#S').text(zString);
-            console.log(z);
+            else if (onoff == false) {
+
+            }
         })
+        document.getElementById('reset').addEventListener('click', function reset() {
+            if (onoff == true) {
+                x = 0;
+                y = 0;
+                z = 0;
+                let xString = changeString(x)
+                $('#H').text(xString);
+                let yString = changeString(y)
+                $('#M').text(yString);
+                let zString = changeString(z)
+                $('#S').text(zString);
+            }
+            else if (onoff == false) {
+            }
+        })
+
+
+
+
 
     </script>
 
