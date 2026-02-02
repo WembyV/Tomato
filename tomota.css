@@ -20,27 +20,59 @@
        }
 
        .button:hover {
-         background-color: #3e8e41
+         background-color: #050505
        }
 
        .button:active {
-         background-color: #3e8e41;
+         background-color: #242424;
          box-shadow: 0 5px #666;
          transform: translateY(4px);
        }
 
        .button {
-         padding: 15px 25px;
-         font-size: 12px;
+         padding: 20px 20px;
+         font-size: 20px;
          text-align: center;
          cursor: pointer;
          outline: none;
          color: #fff;
-         background-color: #04AA6D;
+         background-color: #8d8d8d;
          border: none;
-         border-radius: 15px;
+         border-radius: 0px;
          box-shadow: 0 9px #999;
        }
+
+       #button {
+         padding: 10px 10px;
+         font-size: 15px;
+         text-align: center;
+         cursor: pointer;
+         outline: none;
+         color: #fff;
+         background-color: #8d8d8d;
+         border: none;
+         border-radius: 0px;
+         box-shadow: 0 9px #999;
+       }
+
+       #button:hover {
+         background-color: #050505
+       }
+
+       #button:active {
+         background-color: #242424;
+         box-shadow: 0 5px #666;
+         transform: translateY(4px);
+       }
+
+       #H,
+       #S,
+       #M {
+         font-size: 50px;
+       }
+
+
+
 
        /* 
        div {
@@ -61,7 +93,7 @@
          z-index: 9999;
          position: fixed;
          width: 100%;
-         background-color: #666;
+         background-color: #ffffff;
          border: 2px solid rgb(241, 111, 111);
        }
 
@@ -70,8 +102,8 @@
          margin: 0;
          padding: 0;
          overflow: hidden;
-         background-color: #333333;
-         border: 2px solid rgb(222, 238, 5);
+         background-color: #ffffff;
+         /* border: 2px solid rgb(0, 0, 0); */
          /* Full width */
          z-index: 9999;
          float: left;
@@ -85,15 +117,15 @@
          margin: 0;
          padding: 0;
          overflow: hidden;
-         background-color: #e20c0c;
-         border: 2px solid rgb(17, 0, 255);
+         background-color: #ffffff;
+         /* border: 2px solid rgb(0, 0, 0); */
          /* Full width */
          z-index: 9999;
          float: right;
          top: 0;
-         width: 45%;
+         width: 48.6%;
          z-index: 1000;
-         text-align: right;
+         text-align: left;
        }
 
        ul li {
@@ -102,7 +134,7 @@
 
        ul li a {
          display: block;
-         color: white;
+         color: rgb(5, 5, 5);
          text-align: center;
          padding: 14px 16px;
          text-decoration: none;
@@ -116,36 +148,36 @@
        #homelay {
          width: 99%;
          height: 700px;
-         border: 2px solid #900;
-         padding: 10px;
+         /* border: 2px solid rgb(0, 0, 0); */
+         padding: 1px;
          overflow: hidden
        }
 
        .leftlay {
          float: left;
-         width: 800px;
-         height: 680px;
-         border: 10px solid #060;
+         width: 900px;
+         height: 660px;
+         border: 1px solid rgb(7, 7, 7);
        }
 
        .rightlay {
          float: right;
-         width: 800px;
+         width: 900px;
          height: 680px;
-         border: 10px solid rgb(3, 7, 250);
+         /* border: 1px solid rgb(2, 2, 2); */
        }
 
        .rightlayU {
-         width: 780px;
+         width: 880px;
          height: 320px;
-         border: 10px solid rgb(229, 3, 250);
+         border: 1px solid rgb(5, 5, 5);
          overflow: auto;
        }
 
        .rightlayD {
-         width: 780px;
+         width: 860px;
          height: 320px;
-         border: 10px solid rgb(251, 255, 0);
+         border: 1px solid rgb(7, 7, 7);
        }
 
        /* .rightlayD {
@@ -183,7 +215,7 @@
          height: 12px;
 
          border-radius: 2px;
-         background-color: #096afc;
+         background-color: #bfc0c0;
 
          /* 徹底消除任何可能的文字佔位 */
          display: block;
@@ -228,4 +260,18 @@
 
        .level {
          color: #f5f0f0;
+       }
+
+       #missionName {
+         font-size: 20px;
+         width: 200px;
+         height: 74px;
+         /* gap: 300px; */
+       }
+
+       #missionTarget {
+
+         font-size: 20px;
+         width: 200px;
+         height: 74px;
        }

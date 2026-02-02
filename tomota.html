@@ -18,12 +18,13 @@
     </nav>
     <br>
     <div id="homelay">
-        <input type="text" id="missionName" placeholder="任務名稱">
-        <input type="number" id="missionTarget" placeholder="預計番茄數" style="width: 80px;">
-        <button id="jobButton">新增任務</button>
         <!-- <input type="text">
         <button id="jobButton">Mission name</button> -->
         <div class="leftlay">
+            <input type="text" id="missionName" placeholder="任務名稱">
+            <input type="number" id="missionTarget" placeholder="預計番茄數">
+            <button class="button" id="jobButton">新增任務</button>
+            <br>
             <div id="A">
                 小時
                 <div id="H">00</div>
@@ -41,10 +42,9 @@
             </div>
             <div>
                 <button class="button" id="start">開始</button>
-            </div>
-            <div>
                 <button class="button" id="reset">重置</button>
             </div>
+
         </div>
         <div class="rightlay">
             <div class="rightlayU">
@@ -52,21 +52,14 @@
                 <div class="rul"></div>
                 已完成
                 <div class="rur"></div>
-                <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+                <!-- <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br> -->
             </div>
             <div class="rightlayD" id="contribution-graph">
 
             </div>
         </div>
     </div>
-    待開發項目<br>
-    1.專注時間累積:統計指定日期的專注時間跟任務完成與否<br>
-    2.專注次數累計<br>
-    3.成就累積<br>
-    4.行事曆累積<br>
-    5.時間段累計<br>
-    6.Json儲存.時間儲存{任務名稱:xxx,開始時間:xxxxx,結束時間:xxxxxxxx,Count:xxxxx,完成:true/false}<br>
-    7.圓餅圖/直方圖<br>
+
     <script>
         let x = 0, y = 0, z = 0;
         let startTime, endTime, diff;
@@ -89,7 +82,7 @@
 
             let $item = $('<div>', {
                 class: 'task-item',
-                style: 'color: white; border-bottom: 1px solid #555; padding: 10px; margin: 5px 0; display: flex; align-items: center; transition: all 0.5s;'
+                style: 'color: #050505; border-bottom: 1px solid #050505; padding: 10px; margin: 5px 0; display: flex; align-items: center; transition: all 0.5s;'
             });
 
             let $checkbox = $('<input>', {
@@ -145,8 +138,25 @@
                     console.log(`任務【${jobName}】已完成並移至已完成區！`);
                 }
             }
+            // let deleteJob = $('<button>', {
+            //     class: 'deleteJob',
+            //     text: '刪除'
+            // });
+            let $deleteBtn = $('<button>', {
+                text: '刪除',
+                class: 'deleteJob',
+                id: "button",
+                style: 'margin-left: auto; cursor: pointer;',
+                click: function () {
+                    if (activeTask && activeTask.$item === $item) {
+                        activeTask = null; // 如果刪除的是正在執行的，清空全域變數
+                    }
+                    $item.remove();
+                }
+            });
 
-            $item.append($checkbox).append(jobName).append($progressLabel).append($timeLabel);
+
+            $item.append($checkbox).append(jobName).append($progressLabel).append($timeLabel).append($deleteBtn);
             $('.rul').append($item);
         }
 
@@ -204,7 +214,7 @@
             let timeString = formatTimestamp();
             $('#NavTime').text(timeString); // 3. jQuery 選擇器要加 #，方法是小寫 text()
             $('#NavTotal').text(`總共專注了${totalFocus[result.month][result.day]}完成了${totalComplete[result.month][result.day]}個番茄`);//右上角顯示加總專注時間
-            console.log(totalComplete);
+            // console.log(totalComplete);
 
         }, 1000);
 
